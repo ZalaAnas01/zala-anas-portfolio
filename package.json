@@ -1,0 +1,61 @@
+{
+  "name": "zala-anas-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "author": {
+    "name": "Zala Anas",
+    "email": "zalaanas062@gmail.com",
+    "url": "https://github.com/ZalaAnas01"
+  },
+  "description": "Portfolio website for Zala Anas — Diploma IT student, full-stack MERN, 3D web, and ESP32 IoT developer.",
+  "keywords": [
+    "zala-anas",
+    "portfolio",
+    "nextjs",
+    "react",
+    "threejs",
+    "react-three-fiber",
+    "mern-stack",
+    "esp32",
+    "iot",
+    "tailwindcss",
+    "framer-motion",
+    "vercel"
+  ],
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^14.0.0",
+    "mini-svg-data-uri": "^1.4.4",
+    "next": "16.4.6",
+    "next-themes": "^0.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "^5.7.0",
+    "react-lottie": "^2.5.0",
+    "tailwind-merge": "^3.4.1",
+    "tailwindcss-animate": "^1.0.7",
+    "three": "^0.187.0",
+    "three-globe": "^2.45.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/react-lottie": "^1.2.10",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "16.4.6",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "postcss": "^8",
+    "prettier-plugin-tailwindcss": "^0.8.0",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^6"
+  }
+}
