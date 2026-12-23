@@ -1,10 +1,10 @@
 import { Approach } from "@/components/approach";
-import { Credentials } from "@/components/credentials";
+import { Experience } from "@/components/experience";
 import { Footer } from "@/components/footer";
 import { Grid } from "@/components/grid";
 import { Hero } from "@/components/hero";
-import { Highlights } from "@/components/highlights";
 import { RecentProjects } from "@/components/recent-projects";
+import { ResumeSection } from "@/components/resume-section";
 import { Skills } from "@/components/skills";
 import { FloatingNav } from "@/components/ui/floating-nav";
 import { navItems } from "@/data";
@@ -18,10 +18,10 @@ const MainPage = () => {
         <Hero />
         <Grid />
         <RecentProjects />
-        <Highlights />
         <Skills />
-        <Credentials />
+        <Experience />
         <Approach />
+        <ResumeSection />
         <Footer />
       </div>
     </main>

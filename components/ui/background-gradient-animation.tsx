@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -36,22 +36,28 @@ export const BackgroundGradientAnimation = ({
   containerClassName?: string;
 }) => {
   const interactiveRef = useRef<HTMLDivElement>(null);
-  const curRef = useRef({ x: 0, y: 0 });
-  const targetRef = useRef({ x: 0, y: 0 });
-  const rafRef = useRef<number | null>(null);
 
+  const [curX, setCurX] = useState(0);
+  const [curY, setCurY] = useState(0);
+  const [tgX, setTgX] = useState(0);
+  const [tgY, setTgY] = useState(0);
   useEffect(() => {
-    const style = document.body.style;
-    style.setProperty("--gradient-background-start", gradientBackgroundStart);
-    style.setProperty("--gradient-background-end", gradientBackgroundEnd);
-    style.setProperty("--first-color", firstColor);
-    style.setProperty("--second-color", secondColor);
-    style.setProperty("--third-color", thirdColor);
-    style.setProperty("--fourth-color", fourthColor);
-    style.setProperty("--fifth-color", fifthColor);
-    style.setProperty("--pointer-color", pointerColor);
-    style.setProperty("--size", size);
-    style.setProperty("--blending-value", blendingValue);
+    document.body.style.setProperty(
+      "--gradient-background-start",
+      gradientBackgroundStart
+    );
+    document.body.style.setProperty(
+      "--gradient-background-end",
+      gradientBackgroundEnd
+    );
+    document.body.style.setProperty("--first-color", firstColor);
+    document.body.style.setProperty("--second-color", secondColor);
+    document.body.style.setProperty("--third-color", thirdColor);
+    document.body.style.setProperty("--fourth-color", fourthColor);
+    document.body.style.setProperty("--fifth-color", fifthColor);
+    document.body.style.setProperty("--pointer-color", pointerColor);
+    document.body.style.setProperty("--size", size);
+    document.body.style.setProperty("--blending-value", blendingValue);
   }, [
     blendingValue,
     fifthColor,
@@ -66,62 +72,33 @@ export const BackgroundGradientAnimation = ({
   ]);
 
   useEffect(() => {
-    if (!interactive) return;
-
-    const tick = () => {
-      const el = interactiveRef.current;
-      if (el) {
-        curRef.current.x += (targetRef.current.x - curRef.current.x) / 20;
-        curRef.current.y += (targetRef.current.y - curRef.current.y) / 20;
-        el.style.transform = `translate(${Math.round(curRef.current.x)}px, ${Math.round(curRef.current.y)}px)`;
+    const move = () => {
+      if (!interactiveRef.current) {
+        return;
       }
-      const dx = Math.abs(targetRef.current.x - curRef.current.x);
-      const dy = Math.abs(targetRef.current.y - curRef.current.y);
-      if (dx > 0.5 || dy > 0.5) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        rafRef.current = null;
-      }
+      setCurX(curX + (tgX - curX) / 20);
+      setCurY(curY + (tgY - curY) / 20);
+      interactiveRef.current.style.transform = `translate(${Math.round(
+        curX
+      )}px, ${Math.round(curY)}px)`;
     };
 
-    return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    };
-  }, [interactive]);
+    move();
+  }, [curX, curY, tgX, tgY]);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (!interactiveRef.current) return;
-    const rect = interactiveRef.current.getBoundingClientRect();
-    targetRef.current = {
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top,
-    };
-
-    if (rafRef.current === null) {
-      const step = () => {
-        const el = interactiveRef.current;
-        if (el) {
-          curRef.current.x += (targetRef.current.x - curRef.current.x) / 20;
-          curRef.current.y += (targetRef.current.y - curRef.current.y) / 20;
-          el.style.transform = `translate(${Math.round(curRef.current.x)}px, ${Math.round(curRef.current.y)}px)`;
-        }
-        const dx = Math.abs(targetRef.current.x - curRef.current.x);
-        const dy = Math.abs(targetRef.current.y - curRef.current.y);
-        if (dx > 0.5 || dy > 0.5) {
-          rafRef.current = requestAnimationFrame(step);
-        } else {
-          rafRef.current = null;
-        }
-      };
-      rafRef.current = requestAnimationFrame(step);
+    if (interactiveRef.current) {
+      const rect = interactiveRef.current.getBoundingClientRect();
+      setTgX(event.clientX - rect.left);
+      setTgY(event.clientY - rect.top);
     }
   };
 
-  const isSafari = useSyncExternalStore(
-    () => () => {},
-    () => /^((?!chrome|android).)*safari/i.test(navigator.userAgent),
-    () => false
-  );
+  const [isSafari, setIsSafari] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIsSafari(/^((?!chrome|android).)*safari/i.test(navigator.userAgent));
+  }, []);
 
   return (
     <div
@@ -130,7 +107,7 @@ export const BackgroundGradientAnimation = ({
         containerClassName
       )}
     >
-      <svg className="hidden" aria-hidden="true">
+      <svg className="hidden">
         <defs>
           <filter id="blurMe">
             <feGaussianBlur
@@ -164,6 +141,7 @@ export const BackgroundGradientAnimation = ({
             `opacity-100`
           )}
         />
+
         <div
           className={cn(
             `absolute [background:radial-gradient(circle_at_center,_rgba(var(--second-color),_0.8)_0,_rgba(var(--second-color),_0)_50%)_no-repeat]`,
@@ -173,6 +151,7 @@ export const BackgroundGradientAnimation = ({
             `opacity-100`
           )}
         />
+
         <div
           className={cn(
             `absolute [background:radial-gradient(circle_at_center,_rgba(var(--third-color),_0.8)_0,_rgba(var(--third-color),_0)_50%)_no-repeat]`,
@@ -182,6 +161,7 @@ export const BackgroundGradientAnimation = ({
             `opacity-100`
           )}
         />
+
         <div
           className={cn(
             `absolute [background:radial-gradient(circle_at_center,_rgba(var(--fourth-color),_0.8)_0,_rgba(var(--fourth-color),_0)_50%)_no-repeat]`,
@@ -191,6 +171,7 @@ export const BackgroundGradientAnimation = ({
             `opacity-70`
           )}
         />
+
         <div
           className={cn(
             `absolute [background:radial-gradient(circle_at_center,_rgba(var(--fifth-color),_0.8)_0,_rgba(var(--fifth-color),_0)_50%)_no-repeat]`,

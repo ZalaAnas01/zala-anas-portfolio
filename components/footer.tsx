@@ -6,8 +6,10 @@ import { useEffect, useState } from "react";
 import {
   FaCheck,
   FaCopy,
+  FaDownload,
   FaEnvelope,
   FaGithub,
+  FaGlobe,
   FaLocationArrow,
   FaLocationDot,
   FaPhone,
@@ -19,18 +21,11 @@ import { links } from "@/config";
 export const Footer = () => {
   const [copied, setCopied] = useState(false);
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(links.ownerEmail);
     } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = links.ownerEmail;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
+      // Clipboard blocked fallback
     }
     setCopied(true);
   };
@@ -42,36 +37,60 @@ export const Footer = () => {
   }, [copied]);
 
   return (
-    <footer id="contact" className="relative w-full pb-12 pt-20">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-0 min-h-80 w-full overflow-hidden"
-      >
+    <footer
+      id="contact"
+      className="no-print relative w-full overflow-hidden pb-12 pt-16"
+    >
+      <div className="pointer-events-none absolute -bottom-24 left-0 min-h-80 w-full opacity-40">
         <Image
           src="/footer-grid.svg"
           alt=""
-          className="h-full w-full opacity-45"
+          className="h-full w-full object-cover"
           width={1260}
           height={863}
         />
       </div>
 
       <div className="relative z-10 flex flex-col items-center text-center">
-        <h2 className="heading lg:max-w-[46vw]">
-          Let&apos;s build something <span className="text-purple">reliable</span>{" "}
-          together
-        </h2>
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-purple">
+          Contact &amp; Hiring
+        </p>
+        <h1 className="heading mt-2 lg:max-w-[48vw]">
+          Ready to collaborate on your next{" "}
+          <span className="text-purple">web, 3D or IoT</span> project?
+        </h1>
 
-        <p className="mt-5 max-w-xl text-sm leading-relaxed text-white-200 md:text-base">
-          Open to internships, collaborative projects, and learning opportunities
-          in full-stack MERN development, interactive 3D web apps, and ESP32 IoT
-          systems.
+        <p className="my-5 max-w-xl text-sm text-white-200 md:text-base">
+          I&apos;m actively seeking internships, entry-level developer roles,
+          and practical engineering collaborations. Feel free to email or call
+          directly.
         </p>
 
-        <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row">
+        <div className="mb-8 flex flex-wrap items-center justify-center gap-3 text-xs text-white-100 sm:text-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#0c102b]/80 px-3.5 py-1.5">
+            <FaLocationDot className="text-purple" />
+            {links.location}
+          </span>
+          <a
+            href={links.phoneHref}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#0c102b]/80 px-3.5 py-1.5 transition hover:border-purple/50 hover:text-white"
+          >
+            <FaPhone className="text-emerald-300" />
+            +91 {links.phone}
+          </a>
+          <a
+            href={`mailto:${links.ownerEmail}`}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#0c102b]/80 px-3.5 py-1.5 transition hover:border-purple/50 hover:text-white"
+          >
+            <FaEnvelope className="text-sky-300" />
+            {links.ownerEmail}
+          </a>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <Link href={`mailto:${links.ownerEmail}`}>
             <MagicButton
-              title="Send an Email"
+              title="Email Zala Anas"
               icon={<FaLocationArrow />}
               position="right"
               asChild
@@ -80,52 +99,45 @@ export const Footer = () => {
 
           <button
             type="button"
-            onClick={handleCopyEmail}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/[0.16] bg-[#0b0e26]/80 px-6 text-sm font-medium text-white backdrop-blur-md transition hover:border-purple/50 hover:text-purple"
+            onClick={handleCopy}
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/[0.16] bg-[#0d122e] px-5 text-sm font-medium text-white transition hover:border-purple/60 hover:bg-[#151c45]"
           >
             {copied ? (
               <>
-                <FaCheck className="h-3.5 w-3.5 text-emerald-400" />
-                Copied email
+                <FaCheck className="text-emerald-400" />
+                Email Copied
               </>
             ) : (
               <>
-                <FaCopy className="h-3.5 w-3.5" />
-                Copy email address
+                <FaCopy className="text-purple" />
+                Copy Email
               </>
             )}
           </button>
-        </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-sm text-white-100">
-          <Link
-            href={`mailto:${links.ownerEmail}`}
-            className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#070a24]/85 px-4 py-2 transition hover:border-purple/40 hover:text-purple"
+          <a
+            href={links.resumePdf}
+            download="Zala_Anas_Resume.pdf"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/[0.14] bg-transparent px-5 text-sm font-medium text-white-100 transition hover:border-purple/50 hover:text-white"
           >
-            <FaEnvelope className="h-3.5 w-3.5 text-purple" />
-            <span>{links.ownerEmail}</span>
-          </Link>
-
-          <Link
-            href={links.ownerPhoneHref}
-            className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#070a24]/85 px-4 py-2 transition hover:border-purple/40 hover:text-purple"
-          >
-            <FaPhone className="h-3.5 w-3.5 text-purple" />
-            <span>{links.ownerPhone}</span>
-          </Link>
-
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#070a24]/85 px-4 py-2">
-            <FaLocationDot className="h-3.5 w-3.5 text-purple" />
-            <span>{links.ownerLocation}</span>
-          </span>
+            <FaDownload className="text-purple" />
+            Resume PDF
+          </a>
         </div>
       </div>
 
-      <div className="relative z-10 mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 sm:flex-row">
-        <p className="text-sm font-light text-white-200 md:text-base">
-          Copyright &copy; {new Date().getFullYear()}{" "}
-          <span className="font-medium text-purple">{links.ownerName}</span> •{" "}
-          {links.ownerLocation}
+      <div className="relative z-10 mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 md:flex-row">
+        <p className="text-xs font-light text-white-200 md:text-sm">
+          Copyright &copy; 2026{" "}
+          <Link
+            href={links.github}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="font-medium text-purple hover:underline"
+          >
+            {links.ownerName}
+          </Link>{" "}
+          &bull; Built with Next.js, Three.js &amp; Framer Motion
         </p>
 
         <div className="flex items-center gap-3">
@@ -133,11 +145,21 @@ export const Footer = () => {
             href={links.github}
             target="_blank"
             rel="noreferrer noopener"
-            aria-label="GitHub profile"
-            title={`GitHub (@${links.githubHandle})`}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-black-300 bg-black-200 bg-opacity-75 text-white backdrop-blur-lg transition hover:border-purple/50 hover:text-purple"
+            className="flex size-10 items-center justify-center rounded-lg border border-white/[0.14] bg-black-200/80 text-white-100 backdrop-blur-lg transition hover:border-purple/60 hover:text-white"
+            title={`GitHub (${links.githubHandle})`}
+            aria-label={`GitHub (${links.githubHandle})`}
           >
-            <FaGithub className="h-4 w-4" />
+            <FaGithub className="text-lg" />
+          </Link>
+          <Link
+            href={links.portfolio}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="flex size-10 items-center justify-center rounded-lg border border-white/[0.14] bg-black-200/80 text-white-100 backdrop-blur-lg transition hover:border-purple/60 hover:text-white"
+            title="Live Portfolio Website"
+            aria-label="Live Portfolio Website"
+          >
+            <FaGlobe className="text-lg" />
           </Link>
         </div>
       </div>

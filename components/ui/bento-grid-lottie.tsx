@@ -10,8 +10,8 @@ interface BentoGridLottieProps {
 
 const BentoGridLottie = ({ copied }: BentoGridLottieProps) => {
   return (
-    <div
-      aria-hidden="true"
+    <button
+      tabIndex={-1}
       className="pointer-events-none absolute -bottom-5 right-0 cursor-default"
     >
       <Lottie
@@ -24,7 +24,7 @@ const BentoGridLottie = ({ copied }: BentoGridLottieProps) => {
           },
         }}
       />
-    </div>
+    </button>
   );
 };
 
